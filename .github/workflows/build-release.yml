@@ -1,0 +1,49 @@
+name: Build release installer
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore .\PreventWindowsHibernation.sln
+
+      - name: Build
+        run: dotnet build .\PreventWindowsHibernation.sln -c Release --no-restore
+
+      - name: Publish self-contained app
+        run: dotnet publish .\src\PreventWindowsHibernation\PreventWindowsHibernation.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -o .\artifacts\publish
+
+      - name: Install Inno Setup
+        run: choco install innosetup --yes --no-progress
+
+      - name: Build installer
+        run: '& "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" .\installer\PreventWindowsHibernation.iss'
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PreventWindowsHibernationSetup
+          path: artifacts\installer\PreventWindowsHibernationSetup.exe
+
+      - name: Create GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: artifacts\installer\PreventWindowsHibernationSetup.exe
