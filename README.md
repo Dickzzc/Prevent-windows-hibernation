@@ -1,5 +1,7 @@
 # Prevent Windows Hibernation
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 Prevent Windows Hibernation is a small Windows tray app that keeps a Windows 10 or Windows 11 PC from locking, sleeping, or hibernating after a configurable idle period.
 
 It is designed for personal use on a normal desktop session. It runs in the system tray, watches real keyboard and mouse idle time, and triggers a keep-awake action when the configured idle limit is reached.
