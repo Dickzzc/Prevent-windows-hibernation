@@ -1,0 +1,65 @@
+name: Stock Research Lab
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - feature/**
+    paths:
+      - "stock_lab/**"
+      - ".github/workflows/stock-research-lab.yml"
+  pull_request:
+    paths:
+      - "stock_lab/**"
+      - ".github/workflows/stock-research-lab.yml"
+
+jobs:
+  smoke:
+    runs-on: windows-2025
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: stock_lab/requirements.txt
+
+      - name: Install Stock Research Lab dependencies
+        run: |
+          python -m pip install -U pip
+          python -m pip install -r stock_lab\requirements.txt
+
+      - name: Run Stock Research Lab demo
+        run: python -m stock_lab.demo --tickers AAPL NVDA SPY --period 6mo --out artifacts\stock_lab
+
+      - name: Run Stock Research Lab tests
+        run: python -m pytest stock_lab\tests
+
+      - name: Upload Stock Research Lab artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: stock-research-lab
+          path: artifacts\stock_lab
+
+  dotnet-build:
+    runs-on: windows-2025
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Restore
+        run: dotnet restore .\PreventWindowsHibernation.sln
+
+      - name: Build
+        run: dotnet build .\PreventWindowsHibernation.sln -c Release --no-restore

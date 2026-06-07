@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace PreventWindowsHibernation;
 
 internal sealed class TrayApplicationContext : ApplicationContext
@@ -25,6 +27,7 @@ internal sealed class TrayApplicationContext : ApplicationContext
         menu.Items.Add(pauseItem);
         menu.Items.Add("Run keep-awake now", null, (_, _) => keepAwakeService.TriggerNow());
         menu.Items.Add(startupItem);
+        menu.Items.Add("Stock Research Lab", null, (_, _) => OpenStockResearchLab());
         menu.Items.Add(new ToolStripSeparator());
         menu.Items.Add("Exit", null, (_, _) => ExitApplication());
 
@@ -106,6 +109,55 @@ internal sealed class TrayApplicationContext : ApplicationContext
         var status = settings.Enabled ? "Enabled" : "Paused";
         var idle = $"{(int)args.IdleTime.TotalMinutes:D2}:{args.IdleTime.Seconds:D2}";
         notifyIcon.Text = $"Prevent Windows Hibernation - {status}, idle {idle}";
+    }
+
+    private static void OpenStockResearchLab()
+    {
+        var target = FindStockResearchLabTarget();
+        if (target is null)
+        {
+            MessageBox.Show(
+                "Stock Research Lab files were not found. Run the GitHub Actions workflow or open the repository documentation.",
+                "Stock Research Lab",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            return;
+        }
+
+        Process.Start(new ProcessStartInfo(target)
+        {
+            UseShellExecute = true
+        });
+    }
+
+    private static string? FindStockResearchLabTarget()
+    {
+        foreach (var root in CandidateRoots())
+        {
+            var report = Path.Combine(root, "artifacts", "stock_lab", "report.md");
+            if (File.Exists(report))
+            {
+                return report;
+            }
+
+            var readme = Path.Combine(root, "stock_lab", "README.md");
+            if (File.Exists(readme))
+            {
+                return readme;
+            }
+        }
+
+        return null;
+    }
+
+    private static IEnumerable<string> CandidateRoots()
+    {
+        var current = new DirectoryInfo(AppContext.BaseDirectory);
+        for (var i = 0; current is not null && i < 8; i++)
+        {
+            yield return current.FullName;
+            current = current.Parent;
+        }
     }
 
     private void ExitApplication()

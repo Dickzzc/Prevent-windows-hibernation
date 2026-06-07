@@ -12,4 +12,11 @@
     <Authors>Dickzzc</Authors>
     <Description>Tray utility that prevents Windows lock, sleep, and hibernation after configurable idle time.</Description>
   </PropertyGroup>
+  <ItemGroup>
+    <Content Include="..\..\stock_lab\**\*" Exclude="..\..\stock_lab\**\__pycache__\**;..\..\stock_lab\**\*.pyc">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+      <Link>stock_lab\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </Content>
+  </ItemGroup>
 </Project>

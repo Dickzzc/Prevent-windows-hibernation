@@ -34,7 +34,30 @@ Prevent Windows Hibernation 是一个 Windows 托盘小工具，用来在电脑�
 - `Pause protection` / `Resume protection`：暂停或恢复防锁屏保护。
 - `Run keep-awake now`：立即执行一次防锁屏动作。
 - `Start with Windows`：开启或关闭当前用户的开机自启动。
+- `Stock Research Lab`：打开本地美股研究报告；如果报告还没生成，则打开 Python sidecar 文档。
 - `Exit`：退出程序。
+
+## Stock Research Lab
+
+本仓库新增了 `stock_lab/` Python 3.11 sidecar，用来跑美股研究 smoke test。它集成：
+
+- `yfinance`：拉取 Yahoo Finance 行情和 ticker 元数据。
+- `FinanceToolkit`：做基本面分析探针。
+- `vectorbt`：跑双均线策略回测 smoke test。
+- `OpenBB`：作为可选的重型深度研究层，不默认塞进托盘主进程。
+- `awesome-quant`：作为项目内量化资源导航。
+
+本地运行：
+
+```powershell
+py -3.11 -m venv .venv-stock-lab
+.\.venv-stock-lab\Scripts\python -m pip install -U pip
+.\.venv-stock-lab\Scripts\python -m pip install -r stock_lab\requirements.txt
+.\.venv-stock-lab\Scripts\python -m stock_lab.demo --tickers AAPL NVDA SPY --period 6mo --out artifacts\stock_lab
+.\.venv-stock-lab\Scripts\python -m pytest stock_lab\tests
+```
+
+GitHub Actions 中的 `Stock Research Lab` workflow 会跑同一条 smoke path，并上传 `artifacts\stock_lab`。该模块只输出研究结果，不会下单，也不构成投资建议。
 
 ## 本地构建
 

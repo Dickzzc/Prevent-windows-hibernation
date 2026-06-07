@@ -1,0 +1,32 @@
+[
+  {
+    "name": "awesome-quant",
+    "url": "https://github.com/wilsonfreitas/awesome-quant",
+    "role": "Quantitative finance resource map",
+    "notes": "Use as the skill tree for data sources, backtesting engines, risk tools, and research libraries."
+  },
+  {
+    "name": "yfinance",
+    "url": "https://github.com/ranaroussi/yfinance",
+    "role": "Yahoo Finance data access",
+    "notes": "Core source for historical prices and ticker metadata in this lab."
+  },
+  {
+    "name": "OpenBB",
+    "url": "https://github.com/OpenBB-finance/OpenBB",
+    "role": "Deep research platform",
+    "notes": "Optional integration for broader data providers and analyst workflows."
+  },
+  {
+    "name": "FinanceToolkit",
+    "url": "https://github.com/JerBouma/FinanceToolkit",
+    "role": "Fundamental analysis toolkit",
+    "notes": "Used for transparent financial ratio and company metric experiments."
+  },
+  {
+    "name": "vectorbt",
+    "url": "https://github.com/polakowo/vectorbt",
+    "role": "Vectorized backtesting engine",
+    "notes": "Used for fast smoke backtests on yfinance close prices."
+  }
+]

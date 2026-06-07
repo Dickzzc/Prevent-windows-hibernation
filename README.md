@@ -34,7 +34,30 @@ Tray menu actions:
 - `Pause protection` / `Resume protection`: toggle keep-awake behavior.
 - `Run keep-awake now`: trigger one keep-awake action immediately.
 - `Start with Windows`: toggle current-user startup.
+- `Stock Research Lab`: open the local stock research report if it exists, or the Python sidecar documentation.
 - `Exit`: close the app.
+
+## Stock Research Lab
+
+This repository includes a Python 3.11 sidecar under `stock_lab/` for US stock research smoke tests. It integrates:
+
+- `yfinance` for Yahoo Finance price and ticker metadata checks.
+- `FinanceToolkit` for fundamental-analysis probes.
+- `vectorbt` for a dual-moving-average backtest smoke test.
+- `OpenBB` as an optional heavier deep-research layer.
+- `awesome-quant` as a curated resource navigation file.
+
+Run it locally:
+
+```powershell
+py -3.11 -m venv .venv-stock-lab
+.\.venv-stock-lab\Scripts\python -m pip install -U pip
+.\.venv-stock-lab\Scripts\python -m pip install -r stock_lab\requirements.txt
+.\.venv-stock-lab\Scripts\python -m stock_lab.demo --tickers AAPL NVDA SPY --period 6mo --out artifacts\stock_lab
+.\.venv-stock-lab\Scripts\python -m pytest stock_lab\tests
+```
+
+The `Stock Research Lab` GitHub Actions workflow runs the same smoke path and uploads `artifacts\stock_lab`. This module is research output only and does not place trades.
 
 ## Build Locally
 

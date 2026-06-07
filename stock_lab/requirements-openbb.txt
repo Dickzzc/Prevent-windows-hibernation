@@ -1,0 +1,3 @@
+# Optional deep-research layer. It is intentionally separate from the core smoke test
+# because OpenBB is much heavier than the yfinance/FinanceToolkit/vectorbt path.
+openbb>=4.4.0

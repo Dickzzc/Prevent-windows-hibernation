@@ -1,0 +1,8 @@
+yfinance>=0.2.64
+pandas>=2.2
+numpy>=1.26
+plotly>=5.24
+vectorbt>=0.28.0
+ipywidgets<8
+financetoolkit>=2.0.0
+pytest>=8.0
